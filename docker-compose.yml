@@ -1,0 +1,13 @@
+services:
+  pathcraft:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - pathcraft-data:/app/data
+    environment:
+      PATHCRAFT_DB_PATH: /app/data/pathcraft.db
+    restart: unless-stopped
+
+volumes:
+  pathcraft-data:
